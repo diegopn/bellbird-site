@@ -20,8 +20,9 @@ application:
   name: Bellbird
   version: "0.5.0"
   download_url: "https://github.com/diegopn/bellbird/releases/download/v0.5.0/Bellbird-0.5.0-x86_64.flatpak"
+  download_url_aarch64: "https://github.com/diegopn/bellbird/releases/download/v0.5.0/Bellbird-0.5.0-aarch64.flatpak"
   repository_url: "https://github.com/diegopn/bellbird"
-  operating_system: "Linux (x86_64; GNOME)"
+  operating_system: "Linux (x86_64, ARM64; GNOME)"
   category: UtilitiesApplication
   encoding_format: "application/vnd.flatpak"
 
