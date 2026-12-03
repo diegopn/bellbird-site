@@ -1,6 +1,14 @@
 # Bellbird site
 
-Site estático de apresentação do Bellbird, conversor local de documentos para LaTeX.
+Site de apresentação e documentação do Bellbird, aplicativo Linux que converte documentos em LaTeX localmente.
+
+## O que o site oferece
+
+- Explica o fluxo de conversão local e sem conta ou conexão à internet.
+- Apresenta os 12 formatos de entrada e cinco modelos acadêmicos.
+- Indica downloads Flatpak de Linux para x86_64 e ARM64.
+- Disponibiliza manuais em português, inglês e espanhol.
+- Reúne orientações de uso, versões e links para o aplicativo.
 
 ## Idiomas
 
