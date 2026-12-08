@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it using the metadata in this file."
+title: "Bellbird Website"
+authors:
+  - family-names: "Nascimento"
+    given-names: "Diego Pereira do"
+    email: "diego@teologico.club"
+    orcid: "https://orcid.org/0009-0008-6487-9890"
+    website: "https://diegopn.github.io/"
+abstract: "Jekyll presentation website and localized user documentation for Bellbird."
+type: software
+repository-code: "https://github.com/diegopn/bellbird-site"
