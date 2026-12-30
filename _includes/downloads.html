@@ -1,0 +1,58 @@
+{%- assign language = page.lang | slice: 0, 2 -%}
+{%- assign ui = site.data.download_ui[language] -%}
+{%- assign systems = "linux,windows" | split: "," -%}
+{%- assign release = site.application.repository_url | append: "/releases/download/v" | append: site.application.version | append: "/" -%}
+<div class="package-downloads">
+  <p class="download-intro">{{ ui.intro }}</p>
+  <div class="download-columns">
+    {% for system in systems %}
+      <section class="download-system" aria-labelledby="download-{{ system }}">
+        <h3 id="download-{{ system }}" class="download-system-title">
+          {% if system == "linux" %}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 4 4-4 4m7 1h7M3 4h18v16H3z"></path></svg>
+            Linux
+          {% else %}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"></path></svg>
+            Windows
+          {% endif %}
+        </h3>
+        <div class="download-packages">
+          {% for package in site.data.downloads[system] %}
+            {% assign copy = ui.packages[package.id] %}
+            <article class="package-card">
+              <div class="package-title">
+                <h4>{{ copy.title }}</h4>
+                <span class="package-format">{{ package.format }}</span>
+              </div>
+              <p>{{ copy.description }}</p>
+              {% if package.files %}
+                <div class="package-links">
+                  {% for file in package.files %}
+                    {% assign name = file.name | replace: "{version}", site.application.version %}
+                    <a class="package-link" href="{{ release }}{{ name | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.download }} {{ package.format }} · {{ system }} · {{ file.arch }}">
+                      <strong>{{ file.arch }}</strong>
+                      <small>{% if file.arch == "x86_64" %}{{ ui.intel }}{% else %}ARM · aarch64{% endif %}</small>
+                    </a>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if package.store %}
+                {% assign store_url = site.application[package.store] %}
+                {% if package.store == "snap" %}
+                  <a class="store-link" href="{{ store_url }}" target="_blank" rel="noopener noreferrer">{{ ui.store_snap }} <span aria-hidden="true">↗</span></a>
+                {% else %}
+                  <a class="package-link store-button" href="{{ store_url }}" target="_blank" rel="noopener noreferrer">{{ ui.store_microsoft }} <span aria-hidden="true">↗</span></a>
+                {% endif %}
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+  <dl class="download-facts">
+    <div><dt>{{ ui.platform }}</dt><dd>Linux · Windows</dd></div>
+    <div><dt>{{ ui.license }}</dt><dd>GPL-3.0-or-later</dd></div>
+    <div><dt>{{ ui.technology }}</dt><dd>GTK 4 · Libadwaita · Rust</dd></div>
+  </dl>
+</div>

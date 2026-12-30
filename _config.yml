@@ -18,13 +18,13 @@ social_image: "/src/assets/images/manual/tela-inicial.png"
 
 application:
   name: Bellbird
-  version: "0.5.0"
-  download_url: "https://github.com/diegopn/bellbird/releases/download/v0.5.0/Bellbird-0.5.0-x86_64.flatpak"
-  download_url_aarch64: "https://github.com/diegopn/bellbird/releases/download/v0.5.0/Bellbird-0.5.0-aarch64.flatpak"
+  version: "0.6.0"
+  download_url: "https://github.com/diegopn/bellbird/releases/tag/v0.6.0"
   repository_url: "https://github.com/diegopn/bellbird"
-  operating_system: "Linux (x86_64, ARM64; GNOME)"
+  snap: "https://snapcraft.io/bellbird"
+  microsoft: "https://apps.microsoft.com/search?query=Bellbird"
+  operating_system: "Linux, Windows"
   category: UtilitiesApplication
-  encoding_format: "application/vnd.flatpak"
 
 languages:
   - lang: pt-BR
@@ -114,3 +114,6 @@ kramdown:
   syntax_highlighter: rouge
 
 plugins: []
+
+exclude:
+  - tests

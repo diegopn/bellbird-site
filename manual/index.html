@@ -10,7 +10,7 @@ manual: true
 main_id: conteudo
 image: /src/assets/images/manual/tela-inicial.png
 image_alt: "Tela inicial do Bellbird apresentada no manual do usuário"
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-30
 translations:
   - lang: pt-BR
     url: /manual/
@@ -141,9 +141,9 @@ translations:
         <section id="instalacao">
           <p class="kicker">06 · Instalação</p>
           <h2>Requisitos e instalação</h2>
-          <p>A versão {{ site.application.version }} do Bellbird está disponível gratuitamente para Linux x86_64 em formato Flatpak. <a href="{{ site.application.download_url }}" target="_blank" rel="noopener noreferrer">Baixar Bellbird {{ site.application.version }}</a>.</p>
-          <p>Se o Flatpak ainda não estiver configurado no seu computador, consulte as <a href="https://flathub.org/pt-BR/setup" target="_blank" rel="noopener noreferrer">instruções para preparar o sistema</a>.</p>
-          <p><a href="../#download">Voltar à seção de download do site</a> para ver o formato, a plataforma e a licença.</p>
+          <p>O Bellbird {{ site.application.version }} oferece pacotes DEB, RPM e Snap para Linux e instaladores EXE para Windows, em x86_64 e ARM64.</p>
+          <p>Instale um arquivo DEB com <code>sudo apt install ./FILE.deb</code> ou um RPM com <code>sudo dnf install ./FILE.rpm</code>. Para Snap, use a <a href="{{ site.application.snap }}" target="_blank" rel="noopener noreferrer">Snap Store</a>. No Windows, execute o instalador EXE ou procure o app na <a href="{{ site.application.microsoft }}" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p>
+          <p><a href="../#download">Voltar à seção de download</a> para escolher o pacote.</p>
         </section>
 
         <section id="problemas">
@@ -168,8 +168,8 @@ translations:
             <div><dt>Nome</dt><dd>Bellbird</dd></div>
             <div><dt>Desenvolvedor</dt><dd>Diego Pereira do Nascimento</dd></div>
             <div><dt>Versão documentada</dt><dd>{{ site.application.version }}</dd></div>
-            <div><dt>Plataforma</dt><dd>Linux · GNOME</dd></div>
-            <div><dt>Formato do pacote</dt><dd>Flatpak · Linux x86_64</dd></div>
+            <div><dt>Plataforma</dt><dd>Linux · Windows</dd></div>
+            <div><dt>Formato do pacote</dt><dd>DEB · RPM · Snap · EXE</dd></div>
             <div><dt>Licença</dt><dd>GNU GPL versão 3 ou posterior (GPL-3.0-or-later)</dd></div>
             <div><dt>Tecnologias</dt><dd>Rust · GTK 4 · Libadwaita</dd></div>
           </dl>
