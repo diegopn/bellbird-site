@@ -1,12 +1,12 @@
 # Bellbird site
 
-Site de apresentação e documentação do Bellbird, aplicativo Linux que converte documentos em LaTeX localmente.
+Site de apresentação e documentação do Bellbird, aplicativo para Linux e Windows que converte documentos em LaTeX localmente.
 
 ## O que o site oferece
 
 - Explica o fluxo de conversão local e sem conta ou conexão à internet.
 - Apresenta os 12 formatos de entrada e cinco modelos acadêmicos.
-- Indica downloads Flatpak de Linux para x86_64 e ARM64.
+- Oferece pacotes DEB, RPM e Snap para Linux e instaladores EXE para Windows, em x86_64 e ARM64. Também indica a Snap Store e a Microsoft Store.
 - Disponibiliza manuais em português, inglês e espanhol.
 - Reúne orientações de uso, versões e links para o aplicativo.
 
@@ -27,3 +27,7 @@ O GitHub Pages compila o site com Jekyll e publica o conteúdo automaticamente a
 Configure uma vez em Settings → Pages: selecione Deploy from a branch, a branch main e a pasta /(root). Depois disso, cada atualização enviada à main é publicada automaticamente.
 
 Endereço: https://diegopn.github.io/bellbird-site/
+
+## Verificação dos downloads
+
+Com o Ruby e a gem Liquid instalados, execute `ruby tests/downloads.rb` na raiz do projeto. O teste confere os links gerados nos três idiomas sem acessar a rede.
