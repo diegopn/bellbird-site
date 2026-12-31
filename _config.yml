@@ -22,7 +22,7 @@ application:
   download_url: "https://github.com/diegopn/bellbird/releases/tag/v0.6.1"
   repository_url: "https://github.com/diegopn/bellbird"
   snap: "https://snapcraft.io/bellbird"
-  microsoft: "https://apps.microsoft.com/store/detail/9MX224WF6DGM"
+  microsoft: "https://apps.microsoft.com/search?query=Bellbird"
   operating_system: "Linux, Windows"
   category: UtilitiesApplication
 
