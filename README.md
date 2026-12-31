@@ -31,3 +31,7 @@ Endereço: https://diegopn.github.io/bellbird-site/
 ## Verificação dos downloads
 
 Com o Ruby e a gem Liquid instalados, execute `ruby tests/downloads.rb` na raiz do projeto. O teste confere os links gerados nos três idiomas sem acessar a rede.
+
+## Verificação de links
+
+Com Jekyll e Python 3 instalados, execute `jekyll build` e depois `python3 tests/links.py`. O teste verifica os arquivos, as âncoras e os links entre idiomas no site gerado.

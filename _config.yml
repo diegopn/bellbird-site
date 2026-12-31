@@ -33,10 +33,22 @@ languages:
     manual_url: /manual/
     home_anchor: "#inicio"
     anchors:
+      home: "#inicio"
       workflow: "#fluxo"
       formats: "#formatos"
       privacy: "#privacidade"
       download: "#download"
+      creator: "#criador"
+    manual_anchors:
+      home: "#inicio"
+      about: "#sobre"
+      formats: "#formatos"
+      convert: "#converter"
+      result: "#resultado"
+      privacy: "#privacidade"
+      installation: "#instalacao"
+      troubleshooting: "#problemas"
+      software: "#software-info"
     nav:
       skip: Pular para o conteúdo
       home: "Bellbird — início"
@@ -53,6 +65,7 @@ languages:
       open_menu: Abrir menu
     footer_home: "Conversor de documentos para LaTeX · GPL-3.0-or-later"
     footer_manual: "Manual do usuário · Português (Brasil)"
+    privacy_policy: Política de privacidade
     back_to_top: Voltar ao topo
   - lang: en
     label: EN
@@ -60,10 +73,22 @@ languages:
     manual_url: /en/manual/
     home_anchor: "#home"
     anchors:
+      home: "#home"
       workflow: "#workflow"
       formats: "#formats"
       privacy: "#privacy"
       download: "#download"
+      creator: "#creator"
+    manual_anchors:
+      home: "#home"
+      about: "#about"
+      formats: "#formats"
+      convert: "#convert"
+      result: "#result"
+      privacy: "#privacy"
+      installation: "#installation"
+      troubleshooting: "#troubleshooting"
+      software: "#software-info"
     nav:
       skip: Skip to content
       home: "Bellbird — home"
@@ -80,6 +105,7 @@ languages:
       open_menu: Open menu
     footer_home: "Document conversion to LaTeX · GPL-3.0-or-later"
     footer_manual: "User manual · English"
+    privacy_policy: Privacy policy
     back_to_top: Back to top
   - lang: es
     label: ES
@@ -87,10 +113,22 @@ languages:
     manual_url: /es/manual/
     home_anchor: "#inicio"
     anchors:
+      home: "#inicio"
       workflow: "#flujo"
       formats: "#formatos"
       privacy: "#privacidad"
       download: "#download"
+      creator: "#creador"
+    manual_anchors:
+      home: "#home"
+      about: "#acerca"
+      formats: "#formatos"
+      convert: "#convertir"
+      result: "#resultado"
+      privacy: "#privacidad"
+      installation: "#instalacion"
+      troubleshooting: "#problemas"
+      software: "#info-software"
     nav:
       skip: Saltar al contenido
       home: "Bellbird — inicio"
@@ -107,6 +145,7 @@ languages:
       open_menu: Abrir menú
     footer_home: "Conversor de documentos a LaTeX · GPL-3.0-or-later"
     footer_manual: "Manual de usuario · Español"
+    privacy_policy: Política de privacidad
     back_to_top: Volver arriba
 
 kramdown:

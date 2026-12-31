@@ -1,9 +1,12 @@
 {%- assign language = site.languages | where: "lang", page.lang | first -%}
-{%- assign home_href = language.home_url | append: language.home_anchor | relative_url -%}
+{%- assign home_href = language.home_url | relative_url | append: language.home_anchor -%}
 <footer class="site-footer">
   <div class="wrap footer-row">
     <a class="footer-brand" href="{{ home_href }}"><img src="{{ '/src/assets/images/bellbird-icon.png' | relative_url }}" alt=""><strong>Bellbird</strong></a>
     <span>{% if page.manual %}{{ language.footer_manual | escape }}{% else %}{{ language.footer_home | escape }}{% endif %}</span>
-    <a href="#topo">{{ language.back_to_top | escape }} ↑</a>
+    <div class="footer-links">
+      <a href="{{ '/privacy/' | relative_url }}#{{ page.lang }}">{{ language.privacy_policy | escape }}</a>
+      <a href="#topo">{{ language.back_to_top | escape }} ↑</a>
+    </div>
   </div>
 </footer>

@@ -7,7 +7,7 @@
     {% for system in systems %}
       <section class="download-system" aria-labelledby="download-{{ system }}">
         <h3 id="download-{{ system }}" class="download-system-title">
-          <svg aria-hidden="true"><use href="#{{ system }}"></use></svg>
+          <svg aria-hidden="true"><use href="#icon-{{ system }}"></use></svg>
           {% if system == "linux" %}Linux{% else %}Windows{% endif %}
         </h3>
         <div class="download-packages">
