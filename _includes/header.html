@@ -1,9 +1,18 @@
 {%- assign language = site.languages | where: "lang", page.lang | first -%}
-{%- assign home_href = language.home_url | append: language.home_anchor | relative_url -%}
-{%- assign workflow_href = language.home_url | append: language.anchors.workflow | relative_url -%}
-{%- assign formats_href = language.home_url | append: language.anchors.formats | relative_url -%}
-{%- assign privacy_href = language.home_url | append: language.anchors.privacy | relative_url -%}
-{%- assign download_href = language.home_url | append: language.anchors.download | relative_url -%}
+{%- assign home_path = language.home_url | relative_url -%}
+{%- assign home_href = home_path | append: language.home_anchor -%}
+{%- assign workflow_href = home_path | append: language.anchors.workflow -%}
+{%- assign formats_href = home_path | append: language.anchors.formats -%}
+{%- assign privacy_href = home_path | append: language.anchors.privacy -%}
+{%- assign download_href = home_path | append: language.anchors.download -%}
+{%- if page.manual == false -%}
+  {%- assign workflow_href = language.anchors.workflow -%}
+  {%- assign formats_href = language.anchors.formats -%}
+  {%- assign privacy_href = language.anchors.privacy -%}
+  {%- assign download_href = language.anchors.download -%}
+{%- endif -%}
+{%- assign current_sections = language.anchors -%}
+{%- if page.manual -%}{%- assign current_sections = language.manual_anchors -%}{%- endif -%}
 {%- assign manual_href = language.manual_url | relative_url -%}
 <header class="site-header">
   <a class="brand" href="{{ home_href }}" aria-label="{% if page.manual %}{{ language.nav.manual_home | escape }}{% else %}{{ language.nav.home | escape }}{% endif %}">
@@ -19,10 +28,12 @@
   </nav>
   <div class="header-actions">
     <a class="github-link" href="{{ site.application.repository_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ language.nav.github | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.4 7.85 10.93.58.1.79-.25.79-.56v-2.16c-3.19.69-3.87-1.35-3.87-1.35-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.83 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.76.11 3.06.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-    <div class="language-switcher" role="group" aria-label="{{ language.nav.language | escape }}">
+    <div class="language-switcher" role="group" aria-label="{{ language.nav.language | escape }}"{% if page.translations %} data-current-sections="{{ current_sections | jsonify | escape }}"{% endif %}>
       {%- for option in site.languages %}
         {%- assign translation = page.translations | where: "lang", option.lang | first %}
-        <a class="language-option{% if page.lang == option.lang %} is-active{% endif %}" href="{{ translation.url | default: option.home_url | relative_url }}" lang="{{ option.lang }}"{% if page.lang == option.lang %} aria-current="page"{% endif %}>{{ option.label }}</a>
+        {%- assign option_sections = option.anchors -%}
+        {%- if page.manual -%}{%- assign option_sections = option.manual_anchors -%}{%- endif -%}
+        <a class="language-option{% if page.lang == option.lang %} is-active{% endif %}" href="{{ translation.url | default: option.home_url | relative_url }}" lang="{{ option.lang }}"{% if page.translations %} data-section-anchors="{{ option_sections | jsonify | escape }}"{% endif %}{% if page.lang == option.lang %} aria-current="page"{% endif %}>{{ option.label }}</a>
       {%- endfor %}
     </div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{{ language.nav.dark_theme | escape }}" title="{{ language.nav.dark_theme | escape }}">

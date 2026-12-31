@@ -39,6 +39,23 @@ let saved;
 try { saved = localStorage.getItem("bellbird-theme"); } catch {}
 setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), false);
 
+const switcher = document.querySelector("[data-current-sections]");
+if (switcher) {
+  const sections = JSON.parse(switcher.dataset.currentSections);
+  const links = [...switcher.querySelectorAll("[data-section-anchors]")];
+  const destinations = links.map(link => new URL(link.href));
+  const updateLanguageLinks = () => {
+    const section = Object.keys(sections).find(key => sections[key] === location.hash);
+    links.forEach((link, index) => {
+      const anchors = JSON.parse(link.dataset.sectionAnchors);
+      destinations[index].hash = section ? anchors[section] : "";
+      link.href = destinations[index].href;
+    });
+  };
+  updateLanguageLinks();
+  window.addEventListener("hashchange", updateLanguageLinks);
+}
+
 document.querySelectorAll("[data-screenshot-rotator]").forEach(preview => {
   const shots = [...preview.querySelectorAll("[data-screenshot]")];
   const count = preview.querySelector("[data-preview-count]");
