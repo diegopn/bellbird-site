@@ -20,6 +20,7 @@ windows:
   - id: exe
     format: EXE
     store: microsoft
+    store_inline: true
     files:
       - arch: x86_64
         name: "Bellbird-{version}-windows-x64-setup.exe"
