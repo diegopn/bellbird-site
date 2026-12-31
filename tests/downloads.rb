@@ -13,7 +13,6 @@ release = "#{application.fetch("repository_url")}/releases/download/v#{version}/
 expected = [
   "Bellbird-#{version}-amd64.deb", "Bellbird-#{version}-arm64.deb",
   "bellbird-#{version}-1.fc44.x86_64.rpm", "bellbird-#{version}-1.fc44.aarch64.rpm",
-  "Bellbird-#{version}-amd64.snap", "Bellbird-#{version}-arm64.snap",
   "Bellbird-#{version}-windows-x64-setup.exe", "Bellbird-#{version}-windows-arm64-setup.exe"
 ]
 template = Liquid::Template.parse(File.read("_includes/downloads.html"), error_mode: :strict)
@@ -23,6 +22,7 @@ template = Liquid::Template.parse(File.read("_includes/downloads.html"), error_m
   links = html.scan(/href="([^"]+)"/).flatten.map { |link| CGI.unescapeHTML(link) }
   files = links.grep(/^#{Regexp.escape(release)}/).map { |link| link.delete_prefix(release) }
   raise "#{language}: invalid release files" unless files.sort == expected.sort
+  raise "#{language}: unexpected links" unless links.length == expected.length + 2
   %w[snap microsoft].each do |store|
     raise "#{language}: missing #{store} link" unless links.include?(application.fetch(store))
   end

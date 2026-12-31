@@ -16,19 +16,12 @@ linux:
   - id: snap
     format: Snap
     store: snap
-    files:
-      - arch: x86_64
-        name: "Bellbird-{version}-amd64.snap"
-      - arch: ARM64
-        name: "Bellbird-{version}-arm64.snap"
 windows:
   - id: exe
     format: EXE
+    store: microsoft
     files:
       - arch: x86_64
         name: "Bellbird-{version}-windows-x64-setup.exe"
       - arch: ARM64
         name: "Bellbird-{version}-windows-arm64-setup.exe"
-  - id: microsoft
-    format: Store
-    store: microsoft
