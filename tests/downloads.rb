@@ -2,6 +2,14 @@ require "cgi"
 require "liquid"
 require "yaml"
 
+# Jekyll supplies this filter when building the site.
+module SiteFilters
+  def relative_url(path)
+    "#{@context["site"]["baseurl"]}#{path}"
+  end
+end
+Liquid::Template.register_filter(SiteFilters)
+
 site = YAML.load_file("_config.yml")
 site["data"] = {
   "downloads" => YAML.load_file("_data/downloads.yml"),
@@ -19,7 +27,7 @@ template = Liquid::Template.parse(File.read("_includes/downloads.html"), error_m
 
 %w[pt-BR en es].each do |language|
   html = template.render!({ "site" => site, "page" => { "lang" => language } }, strict_filters: true)
-  links = html.scan(/href="([^"]+)"/).flatten.map { |link| CGI.unescapeHTML(link) }
+  links = html.scan(/<a\b[^>]*\bhref="([^"]+)"/).flatten.map { |link| CGI.unescapeHTML(link) }
   files = links.grep(/^#{Regexp.escape(release)}/).map { |link| link.delete_prefix(release) }
   raise "#{language}: invalid release files" unless files.sort == expected.sort
   raise "#{language}: unexpected links" unless links.length == expected.length + 2

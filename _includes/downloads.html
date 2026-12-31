@@ -7,13 +7,8 @@
     {% for system in systems %}
       <section class="download-system" aria-labelledby="download-{{ system }}">
         <h3 id="download-{{ system }}" class="download-system-title">
-          {% if system == "linux" %}
-            <span class="linux-icon" aria-hidden="true"></span>
-            Linux
-          {% else %}
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"></path></svg>
-            Windows
-          {% endif %}
+          <svg aria-hidden="true"><use href="#{{ system }}"></use></svg>
+          {% if system == "linux" %}Linux{% else %}Windows{% endif %}
         </h3>
         <div class="download-packages">
           {% for package in site.data.downloads[system] %}
@@ -52,6 +47,9 @@
             </article>
           {% endfor %}
         </div>
+        {% if system == "windows" %}
+          <img class="platform-art" src="{{ '/src/assets/illustrations/desktop.svg' | relative_url }}" alt="" width="320" height="225">
+        {% endif %}
       </section>
     {% endfor %}
   </div>

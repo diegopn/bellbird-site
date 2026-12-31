@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/src/css/style.css' | relative_url }}?v=20261231-2">
+    <link rel="stylesheet" href="{{ '/src/css/style.css' | relative_url }}?v=20261231-3">
     <script>
       try {
         const theme = localStorage.getItem("bellbird-theme");
@@ -22,9 +22,10 @@
   </head>
   <body{% if page.manual %} class="manual-page"{% endif %} id="topo">
     <a class="skip-link" href="#{{ page.main_id }}">{{ language.nav.skip | escape }}</a>
+    {% include icons.html %}
     {% include header.html %}
     {{ content }}
     {% include footer.html %}
-    <script src="{{ '/src/js/script.js' | relative_url }}"></script>
+    <script src="{{ '/src/js/script.js' | relative_url }}?v=20261231-3"></script>
   </body>
 </html>
