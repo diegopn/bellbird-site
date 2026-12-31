@@ -1,75 +1,66 @@
 pt:
-  intro: "Escolha o pacote para seu sistema e processador."
   download: "Baixar"
-  intel: "PCs Intel / AMD"
+  intel: "Intel / AMD"
   store_snap: "Acessar Snap Store"
   store_microsoft: "Buscar na Microsoft Store"
+  format: "Formatos"
   platform: "Plataformas"
   license: "Licença"
   technology: "Tecnologias"
   packages:
     deb:
       title: "Ubuntu e Debian"
-      description: "Ubuntu, Debian e derivados."
+      description: "Ubuntu e derivados."
     rpm:
-      title: "Fedora e derivados"
-      description: "Fedora 44 e distribuições compatíveis."
+      title: "Fedora"
+      description: "Fedora 44 e derivados."
     snap:
       title: "Snap"
-      description: "Pacotes Snap para x86_64 e ARM64."
+      description: "x86_64 e ARM64."
     exe:
       title: "Instalador Windows"
-      description: "Instale o Bellbird diretamente pelo arquivo EXE."
-    microsoft:
-      title: "Microsoft Store"
-      description: "Encontre o Bellbird na loja do Windows."
+      description: "EXE para x86_64 e ARM64."
 en:
-  intro: "Choose a package for your system and processor."
   download: "Download"
-  intel: "Intel / AMD PCs"
+  intel: "Intel / AMD"
   store_snap: "Visit Snap Store"
   store_microsoft: "Search Microsoft Store"
+  format: "Formats"
   platform: "Platforms"
   license: "License"
   technology: "Technologies"
   packages:
     deb:
       title: "Ubuntu and Debian"
-      description: "Ubuntu, Debian and derivatives."
+      description: "Ubuntu and derivatives."
     rpm:
-      title: "Fedora and derivatives"
-      description: "Fedora 44 and compatible distributions."
+      title: "Fedora"
+      description: "Fedora 44 and derivatives."
     snap:
       title: "Snap"
-      description: "Snap packages for x86_64 and ARM64."
+      description: "x86_64 and ARM64."
     exe:
       title: "Windows installer"
-      description: "Install Bellbird directly from the EXE file."
-    microsoft:
-      title: "Microsoft Store"
-      description: "Find Bellbird in the Windows store."
+      description: "EXE for x86_64 and ARM64."
 es:
-  intro: "Elige el paquete para tu sistema y procesador."
   download: "Descargar"
-  intel: "PC Intel / AMD"
+  intel: "Intel / AMD"
   store_snap: "Visitar Snap Store"
   store_microsoft: "Buscar en Microsoft Store"
+  format: "Formatos"
   platform: "Plataformas"
   license: "Licencia"
   technology: "Tecnologías"
   packages:
     deb:
       title: "Ubuntu y Debian"
-      description: "Ubuntu, Debian y derivados."
+      description: "Ubuntu y derivados."
     rpm:
-      title: "Fedora y derivados"
-      description: "Fedora 44 y distribuciones compatibles."
+      title: "Fedora"
+      description: "Fedora 44 y derivados."
     snap:
       title: "Snap"
-      description: "Paquetes Snap para x86_64 y ARM64."
+      description: "x86_64 y ARM64."
     exe:
       title: "Instalador de Windows"
-      description: "Instala Bellbird directamente desde el archivo EXE."
-    microsoft:
-      title: "Microsoft Store"
-      description: "Busca Bellbird en la tienda de Windows."
+      description: "EXE para x86_64 y ARM64."
