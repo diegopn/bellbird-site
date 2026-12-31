@@ -10,16 +10,19 @@ pt:
   packages:
     deb:
       title: "Ubuntu e Debian"
-      description: "Ubuntu e derivados."
+      description: "Pacote DEB para Ubuntu e Debian."
+      detail: "Instale com o APT."
     rpm:
       title: "Fedora"
-      description: "Fedora 44 e derivados."
+      description: "Pacote RPM para Fedora 44."
+      detail: "Instale com o DNF."
     snap:
       title: "Snap"
-      description: "x86_64 e ARM64."
+      description: "Pacote para x86_64 e ARM64."
+      detail: "Atualizações pela Snap Store."
     exe:
       title: "Instalador Windows"
-      description: "EXE para x86_64 e ARM64."
+      description: "Instalador para x86_64 e ARM64."
 en:
   download: "Download"
   intel: "Intel / AMD"
@@ -32,16 +35,19 @@ en:
   packages:
     deb:
       title: "Ubuntu and Debian"
-      description: "Ubuntu and derivatives."
+      description: "DEB package for Ubuntu and Debian."
+      detail: "Install with APT."
     rpm:
       title: "Fedora"
-      description: "Fedora 44 and derivatives."
+      description: "RPM package for Fedora 44."
+      detail: "Install with DNF."
     snap:
       title: "Snap"
-      description: "x86_64 and ARM64."
+      description: "Package for x86_64 and ARM64."
+      detail: "Updates through the Snap Store."
     exe:
       title: "Windows installer"
-      description: "EXE for x86_64 and ARM64."
+      description: "Installer for x86_64 and ARM64."
 es:
   download: "Descargar"
   intel: "Intel / AMD"
@@ -54,13 +60,16 @@ es:
   packages:
     deb:
       title: "Ubuntu y Debian"
-      description: "Ubuntu y derivados."
+      description: "Paquete DEB para Ubuntu y Debian."
+      detail: "Instala con APT."
     rpm:
       title: "Fedora"
-      description: "Fedora 44 y derivados."
+      description: "Paquete RPM para Fedora 44."
+      detail: "Instala con DNF."
     snap:
       title: "Snap"
-      description: "x86_64 y ARM64."
+      description: "Paquete para x86_64 y ARM64."
+      detail: "Actualizaciones por Snap Store."
     exe:
       title: "Instalador de Windows"
-      description: "EXE para x86_64 y ARM64."
+      description: "Instalador para x86_64 y ARM64."

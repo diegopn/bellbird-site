@@ -23,6 +23,7 @@ template = Liquid::Template.parse(File.read("_includes/downloads.html"), error_m
   files = links.grep(/^#{Regexp.escape(release)}/).map { |link| link.delete_prefix(release) }
   raise "#{language}: invalid release files" unless files.sort == expected.sort
   raise "#{language}: unexpected links" unless links.length == expected.length + 2
+  raise "#{language}: missing card descriptions" unless html.scan('<article class="package-card">').length == 4 && html.scan("<br>").length == 4
   %w[snap microsoft].each do |store|
     raise "#{language}: missing #{store} link" unless links.include?(application.fetch(store))
   end

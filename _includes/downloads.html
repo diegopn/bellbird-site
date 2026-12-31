@@ -18,12 +18,23 @@
         <div class="download-packages">
           {% for package in site.data.downloads[system] %}
             {% assign copy = ui.packages[package.id] %}
+            {% if package.store %}
+              {% assign store_url = site.application[package.store] %}
+              {% assign store_label = "store_" | append: package.store %}
+            {% endif %}
             <article class="package-card">
               <div class="package-title">
                 <h4>{{ copy.title }}</h4>
                 <span class="package-format">{{ package.format }}</span>
               </div>
-              <p>{{ copy.description }}</p>
+              <p>
+                {{ copy.description }}<br>
+                {% if package.store_inline %}
+                  <a class="store-text" href="{{ store_url }}" target="_blank" rel="noopener noreferrer">{{ ui[store_label] }} <span aria-hidden="true">↗</span></a>
+                {% else %}
+                  {{ copy.detail }}
+                {% endif %}
+              </p>
               {% if package.files %}
                 <div class="package-links">
                   {% for file in package.files %}
@@ -35,9 +46,7 @@
                   {% endfor %}
                 </div>
               {% endif %}
-              {% if package.store %}
-                {% assign store_url = site.application[package.store] %}
-                {% assign store_label = "store_" | append: package.store %}
+              {% if package.store and package.store_inline != true %}
                 <a class="store-link" href="{{ store_url }}" target="_blank" rel="noopener noreferrer">{{ ui[store_label] }} <span aria-hidden="true">↗</span></a>
               {% endif %}
             </article>
